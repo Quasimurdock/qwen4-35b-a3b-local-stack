@@ -1,0 +1,83 @@
+{
+  "captured_at": "2026-12-20",
+  "host": {
+    "os": "Windows 11 Pro",
+    "os_version": "10.0.26100",
+    "architecture": "x64",
+    "form_factor": "laptop"
+  },
+  "cpu": {
+    "name": "Intel Core i7-14650HX",
+    "physical_cores": 16,
+    "p_cores": 8,
+    "e_cores": 8,
+    "logical_processors": 24,
+    "base_clock_mhz": 2200,
+    "notes": "Strata reports 8 P-cores / 16 threads + 8 E-cores; expert pool uses 7 workers on P-cores plus the host thread."
+  },
+  "memory": {
+    "total_gb_marketing": 48,
+    "total_bytes": 51229024256,
+    "total_gib_reported": 47.71,
+    "modules": [
+      {
+        "capacity_gib": 24,
+        "speed_mt_s": 5600,
+        "configured_speed_mt_s": 5600
+      },
+      {
+        "capacity_gib": 24,
+        "speed_mt_s": 5600,
+        "configured_speed_mt_s": 5600
+      }
+    ],
+    "notes": "Dual-channel DDR5-5600. Strata pins about 15.1-15.2 GiB of resident experts plus 1.29 GiB of KV in page-locked RAM; the rest of RAM serves Windows, OpenBot, the probe and the page cache."
+  },
+  "gpu": [
+    {
+      "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "vram_mib": 8188,
+      "compute_capability": "8.9 (Ada Lovelace)",
+      "driver_version": "572.83",
+      "driver_version_windows": "32.0.15.7283",
+      "max_sm_clock_mhz": 3105,
+      "max_memory_clock_mhz": 8001,
+      "role": "Strata CUDA expert cache, attention, draft head and vision-offloaded layers; desktop also consumes VRAM, so free VRAM varies run to run."
+    },
+    {
+      "name": "Intel UHD Graphics",
+      "driver_version": "32.0.101.6790",
+      "role": "Integrated GPU"
+    }
+  ],
+  "storage": [
+    {
+      "type": "NVMe SSD",
+      "bus": "NVMe",
+      "capacity_gb": 512,
+      "rated_tbw_tb": 300,
+      "role": "OS and applications"
+    },
+    {
+      "type": "NVMe SSD",
+      "bus": "NVMe",
+      "capacity_gb": 2048,
+      "rated_tbw_tb": 900,
+      "role": "Model weights, Strata packs, Bifrost and Probe"
+    },
+    {
+      "type": "External SSD",
+      "bus": "USB",
+      "capacity_gb": 4096,
+      "role": "External storage"
+    }
+  ],
+  "network": {
+    "serve_mappings": {
+      "https:443": "http://127.0.0.1:8080 (Bifrost)",
+      "https:8443": "http://127.0.0.1:8790 (Probe)",
+      "https:8444": "http://127.0.0.1:8081 (Strata)"
+    },
+    "notes": "Serve mappings are tailnet-only with Funnel disabled."
+  }
+}

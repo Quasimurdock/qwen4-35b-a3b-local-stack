@@ -1,0 +1,5 @@
+e97d54bd1da0d1535c1e850645700a94e9617c5e87934e0ea0583a502503dbf4 *Qwen4/models/Qwen4-35B-A3B-v4-Standard-Mixed-Q4_K_M.gguf
+2d98fe1c307fa80497dfc5e10ac47afddee0154a210f420431fe51831cda2c60 *Qwen4/models/Qwen4-35B-A3B-PLE-Q4.gguf
+db3ccef727493272bd338ca87a3e186caaf5fe442118de1c561f7e07ac15a70e *Qwen4/models/mmproj-BF16.gguf
+3963b18ff369d1020b79668681290406dbaf16d991472259c17362973fa05475 *Qwen4/strata/trunk40.gguf
+5998c27230a728413d0011a3f9522ea9f856b1ccd8d7f078c4a3335b62ff008b *Qwen4/strata/qwen4-dflash2.q4_0-selq4.pack

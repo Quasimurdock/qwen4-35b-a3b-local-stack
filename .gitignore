@@ -1,0 +1,36 @@
+# Secrets and machine-local credentials
+.env
+.env.local
+.env.*
+!.env.example
+*.key
+*.crt
+admin-credentials.txt
+public-virtual-key.txt
+setup-token.txt
+virtual-key.txt
+
+# Model weights and generated runtime packs (large, not part of this repo)
+*.gguf
+*.safetensors
+*.pack
+*.f32
+models/
+Qwen4/models/
+Qwen4/strata/mtp-rt-iq4nl/
+Qwen4/strata/pack/
+Qwen4/strata/trunk40.gguf
+
+# Runtime logs, databases, caches and screenshots
+*.log
+*.jsonl.tmp
+*.db
+*.db-shm
+*.db-wal
+node_modules/
+dist/
+shots/
+.probe-runtime/
+logs/
+__pycache__/
+*.pyc

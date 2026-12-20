@@ -1,0 +1,13 @@
+{"label": "v4_std_q4k_128k_kvres", "task": "warmup", "prompt_tokens": 29, "tokens": 2, "ttft": 0.297, "prefill_tps": 97.6, "tok_s": 1000.0, "finish": "stop", "tool_calls": null, "peak_vram_mib": 7175}
+{"label": "v4_std_q4k_128k_kvres", "task": "zh_chat", "prompt_tokens": 59, "tokens": 512, "ttft": 0.578, "prefill_tps": 102.1, "tok_s": 75.7, "finish": "length", "tool_calls": null, "peak_vram_mib": 7176}
+{"label": "v4_std_q4k_128k_kvres", "task": "zh_chat", "prompt_tokens": 59, "tokens": 512, "ttft": 0.093, "prefill_tps": 634.4, "tok_s": 82.17, "finish": "length", "tool_calls": null, "peak_vram_mib": 7158}
+{"label": "v4_std_q4k_128k_kvres", "task": "zh_chat", "prompt_tokens": 59, "tokens": 512, "ttft": 0.078, "prefill_tps": 756.4, "tok_s": 79.18, "finish": "length", "tool_calls": null, "peak_vram_mib": 7157}
+{"label": "v4_std_q4k_128k_kvres", "task": "code", "prompt_tokens": 61, "tokens": 512, "ttft": 0.641, "prefill_tps": 95.2, "tok_s": 97.04, "finish": "length", "tool_calls": null, "peak_vram_mib": 7157}
+{"label": "v4_std_q4k_128k_kvres", "task": "code", "prompt_tokens": 61, "tokens": 512, "ttft": 0.078, "prefill_tps": 782.1, "tok_s": 102.2, "finish": "length", "tool_calls": null, "peak_vram_mib": 7159}
+{"label": "v4_std_q4k_128k_kvres", "task": "code", "prompt_tokens": 61, "tokens": 512, "ttft": 0.094, "prefill_tps": 648.9, "tok_s": 106.88, "finish": "length", "tool_calls": null, "peak_vram_mib": 7158}
+{"label": "v4_std_q4k_128k_kvres", "task": "thinking", "prompt_tokens": 70, "tokens": 602, "ttft": 0.469, "prefill_tps": 149.3, "tok_s": 101.21, "finish": "stop", "tool_calls": null, "peak_vram_mib": 7157}
+{"label": "v4_std_q4k_128k_kvres", "task": "thinking", "prompt_tokens": 70, "tokens": 576, "ttft": 0.079, "prefill_tps": 886.1, "tok_s": 101.66, "finish": "stop", "tool_calls": null, "peak_vram_mib": 7157}
+{"label": "v4_std_q4k_128k_kvres", "task": "thinking", "prompt_tokens": 70, "tokens": 471, "ttft": 0.078, "prefill_tps": 897.4, "tok_s": 100.92, "finish": "stop", "tool_calls": null, "peak_vram_mib": 7153}
+{"label": "v4_std_q4k_128k_kvres", "task": "tool_parallel", "prompt_tokens": 365, "tokens": 220, "ttft": 0.844, "prefill_tps": 432.5, "tok_s": 63.13, "finish": "tool_calls", "tool_calls": 6, "peak_vram_mib": 7153}
+{"label": "v4_std_q4k_128k_kvres", "task": "tool_parallel", "prompt_tokens": 365, "tokens": 220, "ttft": 0.172, "prefill_tps": 2122.1, "tok_s": 71.5, "finish": "tool_calls", "tool_calls": 6, "peak_vram_mib": 7153}
+{"label": "v4_std_q4k_128k_kvres", "task": "tool_parallel", "prompt_tokens": 365, "tokens": 220, "ttft": 0.187, "prefill_tps": 1951.9, "tok_s": 69.72, "finish": "tool_calls", "tool_calls": 6, "peak_vram_mib": 7153}
