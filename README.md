@@ -14,14 +14,15 @@
 | 机器 | Windows 11 Pro 笔记本（x64，版本 10.0.26100） |
 | CPU | Intel Core i7-14650HX，16 核 / 24 线程（8 P-core + 16 线程，8 E-core） |
 | 内存 | **48 GB DDR5-5600**（2 × 24 GB，双通道） |
-| 显卡 | **NVIDIA GeForce RTX 4060 Laptop GPU 8 GB**，驱动 572.83（32.0.15.7283） |
+| 显卡 | **NVIDIA GeForce RTX 4060 Laptop GPU 8 GB**，驱动 621.47（32.0.16.2147，CUDA 13.5） |
 | 模型 | `Qwen4-35B-A3B-v4-Standard-Mixed-Q4_K_M.gguf` + `Qwen4-35B-A3B-PLE-Q4.gguf` + `mmproj-BF16.gguf` |
 | 推理引擎 | Strata terminal 0.1.78 / q4_lite engine 0.1.77，Qt-less Windows native CUDA |
+| 可选引擎 | Basalt-Ada v0.10.0-ada.2（STQ 2.000bpw 8 GB 包），128K 长上下文对比配置 |
 | 默认配置 | 128K 上下文、int8 KV、`--kv-resident 20480`、P-cores 专家池、DFlash2 投机解码、CPU 视觉编码器 |
 | 网关 | Bifrost 2.9.1，`127.0.0.1:8080`，模型别名 `qwen4` |
 | 控制台 | Poseidon Probe 1.0.0，`127.0.0.1:8790`，Tailscale Serve 暴露 |
 | 实测解码 | 约 **70–113 tok/s**（短任务中位数，取决于配置和任务类型）；长上下文约 **78–96 tok/s** |
-| 实测长 Prefill | 约 **1,000–1,716 tok/s**（3K–116K token 提示词）；短提示词 TTFT 约 **0.08–0.22 s**（热请求） |
+| 实测长 Prefill | Strata 约 **1,000–1,716 tok/s**（3K–116K token）；Basalt 调优 **2,610 tok/s**（128K 冷 prefill）；短提示词 TTFT 约 **0.08–0.22 s**（热请求） |
 
 硬件原始记录见 [`configs/hardware/hardware.json`](configs/hardware/hardware.json) 和 [`docs/HARDWARE.md`](docs/HARDWARE.md)。
 
@@ -163,6 +164,18 @@ $env:STRATA_ALLOWED_HOSTS = '<TAILNET_HOST>'  # 仅通过 Tailscale Serve 访问
 
 - 长上下文 prefill 整体约 **1,000–1,716 tok/s**；解码在长思考/长输出会话中约 **76–120 tok/s**（取决于内容和草稿接受率）。
 - 原始速度基准 JSON/JSONL 在 [`bench/results/`](bench/results)；完整表、方法和缓存行为见 [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md)。
+
+### Basalt 128K 调优对比（`Qwen4-35B-A3B-STQ-2.000bpw-6GB-8GB`）
+
+| 配置（128K 上下文） | 中文 / 代码 / 思考 / 并行工具（tok/s） | 128K 预填充（tok/s） | 128K TTFT | 128K 解码（tok/s） |
+| :--- | ---: | ---: | ---: | ---: |
+| Strata 原配置 | **86.3 / 114.0 / 111.2 / 74.5** | 1,590 | 80.5 s | **51.7** |
+| Basalt 无 `--kv-resident` | 74.9 / 63.3 / 87.7 / 58.6 | 2,229 | 57.4 s | 42.9 |
+| **Basalt `--kv-resident 20480` + `--kv nvfp4`** | 76.3 / 64.5 / 89.3 / 61.7 | **2,610** | **49.1 s** | 43.3 |
+| Basalt `--kv-resident 32768` + `--kv nvfp4` | 74.5 / 62.7 / 86.5 / 60.1 | 2,566 | 49.9 s | 43.8 |
+| Basalt `--kv-resident 20480` + `--kv int8` | 76.7 / 64.7 / 83.5 / 59.6 | 2,494 | 51.3 s | 42.5 |
+
+短任务为 2–3 次中位数；128K 测试使用 128,041 token 提示词。128K 长上下文保留 `Basalt-Ada + --mmap-experts + --kv nvfp4 + --kv-resident 20480 + DFlash2 --spec 4`（预填充较 Strata 快约 64%，TTFT 少 31.4 s），日常短任务仍以 Strata 更快；32K 调优过程、完整数据和启动命令见 [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) 第 6 节，原始结果见 [`bench/results/summary_basalt_tuning.json`](bench/results/summary_basalt_tuning.json)。
 
 ---
 

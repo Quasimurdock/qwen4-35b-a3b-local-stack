@@ -1,0 +1,13 @@
+{"label": "ab_basalt_20261221", "task": "warmup", "prompt_tokens": 29, "tokens": 2, "ttft": 0.438, "prefill_tps": 66.2, "tok_s": 1000.0, "finish": "stop", "tool_calls": null, "peak_vram_mib": 7296}
+{"label": "ab_basalt_20261221", "task": "zh_chat", "prompt_tokens": 59, "tokens": 512, "ttft": 0.828, "prefill_tps": 71.3, "tok_s": 45.36, "finish": "length", "tool_calls": null, "peak_vram_mib": 7338}
+{"label": "ab_basalt_20261221", "task": "zh_chat", "prompt_tokens": 59, "tokens": 512, "ttft": 0.093, "prefill_tps": 634.4, "tok_s": 51.18, "finish": "length", "tool_calls": null, "peak_vram_mib": 7350}
+{"label": "ab_basalt_20261221", "task": "zh_chat", "prompt_tokens": 59, "tokens": 512, "ttft": 0.032, "prefill_tps": 1843.8, "tok_s": 55.06, "finish": "length", "tool_calls": null, "peak_vram_mib": 7362}
+{"label": "ab_basalt_20261221", "task": "code", "prompt_tokens": 61, "tokens": 512, "ttft": 0.719, "prefill_tps": 84.8, "tok_s": 40.83, "finish": "length", "tool_calls": null, "peak_vram_mib": 7474}
+{"label": "ab_basalt_20261221", "task": "code", "prompt_tokens": 61, "tokens": 512, "ttft": 0.093, "prefill_tps": 655.9, "tok_s": 46.72, "finish": "length", "tool_calls": null, "peak_vram_mib": 7450}
+{"label": "ab_basalt_20261221", "task": "code", "prompt_tokens": 61, "tokens": 512, "ttft": 0.031, "prefill_tps": 1967.7, "tok_s": 51.18, "finish": "length", "tool_calls": null, "peak_vram_mib": 7206}
+{"label": "ab_basalt_20261221", "task": "thinking", "prompt_tokens": 70, "tokens": 539, "ttft": 0.437, "prefill_tps": 160.2, "tok_s": 50.78, "finish": "stop", "tool_calls": null, "peak_vram_mib": 7198}
+{"label": "ab_basalt_20261221", "task": "thinking", "prompt_tokens": 70, "tokens": 683, "ttft": 0.14, "prefill_tps": 500.0, "tok_s": 60.96, "finish": "stop", "tool_calls": null, "peak_vram_mib": 7198}
+{"label": "ab_basalt_20261221", "task": "thinking", "prompt_tokens": 70, "tokens": 653, "ttft": 0.047, "prefill_tps": 1489.4, "tok_s": 64.7, "finish": "stop", "tool_calls": null, "peak_vram_mib": 7210}
+{"label": "ab_basalt_20261221", "task": "tool_parallel", "prompt_tokens": 365, "tokens": 229, "ttft": 0.672, "prefill_tps": 543.2, "tok_s": 59.33, "finish": "tool_calls", "tool_calls": 6, "peak_vram_mib": 7211}
+{"label": "ab_basalt_20261221", "task": "tool_parallel", "prompt_tokens": 365, "tokens": 229, "ttft": 0.094, "prefill_tps": 3883.0, "tok_s": 62.9, "finish": "tool_calls", "tool_calls": 6, "peak_vram_mib": 7211}
+{"label": "ab_basalt_20261221", "task": "tool_parallel", "prompt_tokens": 365, "tokens": 236, "ttft": 0.031, "prefill_tps": 11774.2, "tok_s": 65.68, "finish": "tool_calls", "tool_calls": 6, "peak_vram_mib": 7353}

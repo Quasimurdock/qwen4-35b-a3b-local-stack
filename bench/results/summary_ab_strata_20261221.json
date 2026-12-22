@@ -1,0 +1,34 @@
+{
+ "label": "ab_strata_20261221",
+ "model": "qwen4-35b-a3b-pi-agent-v4-Standard-Q4K-Mixed",
+ "summary": {
+  "zh_chat": {
+   "median_tok_s": 82.18,
+   "median_ttft": 0.094,
+   "prompt_tokens": 59,
+   "peak_vram_mib": 7367,
+   "tool_calls": null
+  },
+  "code": {
+   "median_tok_s": 112.38,
+   "median_ttft": 0.094,
+   "prompt_tokens": 61,
+   "peak_vram_mib": 7377,
+   "tool_calls": null
+  },
+  "thinking": {
+   "median_tok_s": 110.45,
+   "median_ttft": 0.079,
+   "prompt_tokens": 70,
+   "peak_vram_mib": 7488,
+   "tool_calls": null
+  },
+  "tool_parallel": {
+   "median_tok_s": 66.1,
+   "median_ttft": 0.172,
+   "prompt_tokens": 365,
+   "peak_vram_mib": 7624,
+   "tool_calls": 6
+  }
+ }
+}

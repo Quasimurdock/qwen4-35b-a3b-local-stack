@@ -38,8 +38,8 @@
       "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
       "vram_mib": 8188,
       "compute_capability": "8.9 (Ada Lovelace)",
-      "driver_version": "572.83",
-      "driver_version_windows": "32.0.15.7283",
+      "driver_version": "621.47",
+      "driver_version_windows": "32.0.16.2147",
       "max_sm_clock_mhz": 3105,
       "max_memory_clock_mhz": 8001,
       "role": "Strata CUDA expert cache, attention, draft head and vision-offloaded layers; desktop also consumes VRAM, so free VRAM varies run to run."

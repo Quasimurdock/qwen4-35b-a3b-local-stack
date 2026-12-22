@@ -101,4 +101,48 @@ python qwen4-bench-short.py my_label
 # 输出：bench/results/speed_my_label.jsonl + bench/results/summary_my_label.json
 ```
 
-> 仓库中的 `qwen4-bench-short.py` 已将 `OUT_DIR` 改为脚本旁的 `results` 目录，便于直接复现。长文本脚本 `qwen4-longtest-128k.py` 可通过环境变量 `QWEN4_LONGTEST_DOC` 指定长文本文件，默认读取本仓库 `README.md`。
+> 仓库中的 `qwen4-bench-short.py` 已将 `OUT_DIR` 改为脚本旁的 `results` 目录，便于直接复现；用 `QWEN4_BASE_URL` 可切换端点（默认 `http://127.0.0.1:8081`，Basalt 示例为 `http://127.0.0.1:8090`）。长文本脚本 `qwen4-longtest-128k.py` 支持 `QWEN4_LONGTEST_DOC`（默认本仓库 `README.md`）、`QWEN4_LONGTEST_CHARS`（默认 255000）和 `QWEN4_BASE_URL`。
+
+## 6. Basalt 调优对比（128K）
+
+Basalt-Ada v0.10.0-ada.2，包 `Qwen4-35B-A3B-STQ-2.000bpw-6GB-8GB.basalt`，环境为驱动 621.47 / CUDA 13.5。除注明外共用 `--mmap-experts --ple-io direct --vision dynamic --ram-reserve-mib 2048 --vram-reserve-mib 700`；短任务口径同第 1 节，原始数据见 [`../bench/results/summary_basalt_tuning.json`](../bench/results/summary_basalt_tuning.json)、[`speed_basalt32_tuning.jsonl`](../bench/results/speed_basalt32_tuning.jsonl) 和 [`speed_basalt128_tuning.jsonl`](../bench/results/speed_basalt128_tuning.jsonl)。
+
+### 6.1 32K 上下文调优（解码 tok/s，中位数）
+
+| 配置 | `zh_chat` | `code` | `thinking` | `tool_parallel` |
+| :--- | ---: | ---: | ---: | ---: |
+| Strata 原配置（A/B 轮） | 82.18 | **112.38** | **110.45** | 66.10 |
+| Basalt 原配置（RTX40，resident，int8，MTP spec8） | 51.18 | 46.72 | 60.96 | 62.90 |
+| Basalt-RTX40 + mmap/nvfp4，MTP spec4 | 64.98 | 50.81 | 65.02 | 60.77 |
+| Basalt-Ada + mmap/nvfp4，MTP spec4 | 67.35 | 52.45 | 70.11 | **69.56** |
+| Basalt-Ada + mmap/nvfp4，DFlash2 spec4 | **90.84** | 67.16 | 100.29 | 61.57 |
+
+- `--mmap-experts` 在本机比 `--resident-experts` 明显更快，且避免专家因页文件偏小而溢到 SSD；`--ple-io direct` 保留。
+- Basalt-Ada 在同参数下优于 Basalt-RTX40；DFlash2 `spec 4` 适合对话/代码/思考，MTP `spec 4` 适合并行工具调用。
+- 短任务仍以 Strata 原配置更快；Basalt 的优势在长上下文预填充与 TTFT。
+
+### 6.2 128K 上下文候选（短任务为 2–3 次中位数；长文档 128,041 token）
+
+| 配置 | 中文 / 代码 / 思考 / 工具（tok/s） | 预填充（tok/s） | TTFT | 解码（tok/s） | 总耗时 |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Strata 原配置（int8 KV，kvres 20480，DFlash2 spec6） | **86.29 / 113.96 / 111.19 / 74.54** | 1,590.3 | 80.52 s | **51.72** | 81.75 s |
+| Basalt 无 `--kv-resident` | 74.90 / 63.25 / 87.69 / 58.60 | 2,229.2 | 57.44 s | 42.89 | 58.91 s |
+| **Basalt + nvfp4 KV + `--kv-resident 20480`** | 76.26 / 64.45 / 89.28 / 61.66 | **2,609.8** | **49.06 s** | 43.33 | **50.52 s** |
+| Basalt + nvfp4 KV + `--kv-resident 32768` | 74.53 / 62.65 / 86.47 / 60.08 | 2,566.4 | 49.89 s | 43.84 | 51.33 s |
+| Basalt + int8 KV + `--kv-resident 20480` | 76.67 / 64.73 / 83.48 / 59.64 | 2,493.8 | 51.34 s | 42.45 | 52.83 s |
+
+- 128K 场景最优为 `--kv nvfp4 --kv-resident 20480`：预填充比 Strata 快约 64%，TTFT 少 31.4 s，64 token 总耗时少 38%；短任务及 128K 解码仍以 Strata 更快。
+- 同脚本 28K 文档（27,954 token）：Strata 1,636.8 tok/s / TTFT 17.08 s / 解码 50.4；Basalt 原配置 2,189.7 / 12.77 s / 41.6；调优配置 2,484.8 / 11.25 s / 49.2。
+
+### 6.3 128K 推荐启动配置
+
+```powershell
+cd <STACK_ROOT>\basalt-ada\basalt-v0.10.0-ada.2-windows-x64
+.\bin\basalt.exe serve <STACK_ROOT>\basalt-rtx40\models\Qwen4-35B-A3B-STQ-2.000bpw-6GB-8GB.basalt `
+  --alias qwen4-35b-a3b-pi-agent-v4-Standard-Q4K-Mixed `
+  --mmap-experts --ple-io direct --kv nvfp4 --kv-resident 20480 `
+  --max-context 131072 --drafter dflash2 --spec 4 --vision dynamic `
+  --ram-reserve-mib 2048 --vram-reserve-mib 700 --host 127.0.0.1 --port 8081
+```
+
+> `--alias` 用于让 Bifrost 的 `qwen4` 路由直接复用该服务；直连 `/v1` 时可省略。

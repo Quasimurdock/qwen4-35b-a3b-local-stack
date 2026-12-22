@@ -1,0 +1,34 @@
+{
+ "label": "ab_basalt_20261221",
+ "model": "Qwen4-35B-A3B-STQ-2.000bpw-6GB-8GB",
+ "summary": {
+  "zh_chat": {
+   "median_tok_s": 51.18,
+   "median_ttft": 0.093,
+   "prompt_tokens": 59,
+   "peak_vram_mib": 7362,
+   "tool_calls": null
+  },
+  "code": {
+   "median_tok_s": 46.72,
+   "median_ttft": 0.093,
+   "prompt_tokens": 61,
+   "peak_vram_mib": 7474,
+   "tool_calls": null
+  },
+  "thinking": {
+   "median_tok_s": 60.96,
+   "median_ttft": 0.14,
+   "prompt_tokens": 70,
+   "peak_vram_mib": 7210,
+   "tool_calls": null
+  },
+  "tool_parallel": {
+   "median_tok_s": 62.9,
+   "median_ttft": 0.094,
+   "prompt_tokens": 365,
+   "peak_vram_mib": 7353,
+   "tool_calls": 6
+  }
+ }
+}

@@ -1,0 +1,131 @@
+{
+  "short_32k_median_tok_s": {
+    "strata_original": {
+      "zh_chat": 82.18,
+      "code": 112.38,
+      "thinking": 110.45,
+      "tool_parallel": 66.1
+    },
+    "basalt_original": {
+      "zh_chat": 51.18,
+      "code": 46.72,
+      "thinking": 60.96,
+      "tool_parallel": 62.9
+    },
+    "basalt32_rtx40_mmap_nvfp4_mtp_s4": {
+      "zh_chat": 64.98,
+      "code": 50.81,
+      "thinking": 65.02,
+      "tool_parallel": 60.77
+    },
+    "basalt32_ada_mmap_nvfp4_mtp_s4": {
+      "zh_chat": 67.35,
+      "code": 52.45,
+      "thinking": 70.11,
+      "tool_parallel": 69.56
+    },
+    "basalt32_ada_mmap_nvfp4_dflash2_s4": {
+      "zh_chat": 90.84,
+      "code": 67.16,
+      "thinking": 100.29,
+      "tool_parallel": 61.57
+    }
+  },
+  "short_128k_median_tok_s": {
+    "strata128_original": {
+      "zh_chat": 86.29,
+      "code": 113.96,
+      "thinking": 111.19,
+      "tool_parallel": 74.54
+    },
+    "basalt128_nores": {
+      "zh_chat": 74.9,
+      "code": 63.25,
+      "thinking": 87.69,
+      "tool_parallel": 58.6
+    },
+    "basalt128_kvres20480_nvfp4": {
+      "zh_chat": 76.26,
+      "code": 64.45,
+      "thinking": 89.28,
+      "tool_parallel": 61.66
+    },
+    "basalt128_kvres32768_nvfp4": {
+      "zh_chat": 74.53,
+      "code": 62.65,
+      "thinking": 86.47,
+      "tool_parallel": 60.08
+    },
+    "basalt128_kvres20480_int8": {
+      "zh_chat": 76.67,
+      "code": 64.73,
+      "thinking": 83.48,
+      "tool_parallel": 59.64
+    }
+  },
+  "long_28k": {
+    "strata_original": {
+      "prompt_tokens": 27954,
+      "tokens": 64,
+      "ttft_s": 17.078,
+      "prefill_tps": 1636.8,
+      "decode_tps": 50.4
+    },
+    "basalt_original": {
+      "prompt_tokens": 27954,
+      "tokens": 64,
+      "ttft_s": 12.766,
+      "prefill_tps": 2189.7,
+      "decode_tps": 41.56
+    },
+    "basalt32_ada_mmap_nvfp4_dflash2_s4": {
+      "prompt_tokens": 27954,
+      "tokens": 64,
+      "ttft_s": 11.25,
+      "prefill_tps": 2484.8,
+      "decode_tps": 49.18
+    }
+  },
+  "long_128k": {
+    "strata128_original": {
+      "prompt_tokens": 128041,
+      "tokens": 64,
+      "ttft_s": 80.516,
+      "total_s": 81.75,
+      "prefill_tps": 1590.3,
+      "decode_tps": 51.72
+    },
+    "basalt128_nores": {
+      "prompt_tokens": 128041,
+      "tokens": 64,
+      "ttft_s": 57.438,
+      "total_s": 58.907,
+      "prefill_tps": 2229.2,
+      "decode_tps": 42.89
+    },
+    "basalt128_kvres20480_nvfp4": {
+      "prompt_tokens": 128041,
+      "tokens": 64,
+      "ttft_s": 49.062,
+      "total_s": 50.516,
+      "prefill_tps": 2609.8,
+      "decode_tps": 43.33
+    },
+    "basalt128_kvres32768_nvfp4": {
+      "prompt_tokens": 128041,
+      "tokens": 64,
+      "ttft_s": 49.891,
+      "total_s": 51.328,
+      "prefill_tps": 2566.4,
+      "decode_tps": 43.84
+    },
+    "basalt128_kvres20480_int8": {
+      "prompt_tokens": 128041,
+      "tokens": 64,
+      "ttft_s": 51.344,
+      "total_s": 52.828,
+      "prefill_tps": 2493.8,
+      "decode_tps": 42.45
+    }
+  }
+}

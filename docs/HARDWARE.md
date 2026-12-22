@@ -52,7 +52,7 @@
 | 独显 | NVIDIA GeForce RTX 4060 Laptop GPU |
 | 显存 | 8,188 MiB（8 GB GDDR6） |
 | Compute capability | 8.9（Ada Lovelace） |
-| 驱动 | 572.83（Windows 驱动号 32.0.15.7283） |
+| 驱动 | 621.47（Windows 驱动号 32.0.16.2147，CUDA 13.5） |
 | 频率上限（nvidia-smi） | SM 3105 MHz，显存 8001 MHz |
 | 功耗上限（probe 采样） | 120 W |
 | 核显 | Intel UHD Graphics，驱动 32.0.101.6790 |

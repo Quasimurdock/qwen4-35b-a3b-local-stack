@@ -1,7 +1,7 @@
-"""Short-task speed bench for the running Strata Qwen4 endpoint (OpenAI API, streaming)."""
+"""Short-task speed bench for a running Qwen4 endpoint (Strata or Basalt, OpenAI API, streaming)."""
 import json, statistics, subprocess, sys, threading, time, urllib.request, os
 
-BASE = "http://127.0.0.1:8081"
+BASE = os.environ.get("QWEN4_BASE_URL", "http://127.0.0.1:8081")
 LABEL = sys.argv[1] if len(sys.argv) > 1 else "v4_std_q4k_64k"
 OUT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
 os.makedirs(OUT_DIR, exist_ok=True)
