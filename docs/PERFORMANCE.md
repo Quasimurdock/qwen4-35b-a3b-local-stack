@@ -134,7 +134,20 @@ Basalt-Ada v0.10.0-ada.2，包 `Qwen4-35B-A3B-STQ-2.000bpw-6GB-8GB.basalt`，环
 - 128K 场景最优为 `--kv nvfp4 --kv-resident 20480`：预填充比 Strata 快约 64%，TTFT 少 31.4 s，64 token 总耗时少 38%；短任务及 128K 解码仍以 Strata 更快。
 - 同脚本 28K 文档（27,954 token）：Strata 1,636.8 tok/s / TTFT 17.08 s / 解码 50.4；Basalt 原配置 2,189.7 / 12.77 s / 41.6；调优配置 2,484.8 / 11.25 s / 49.2。
 
-### 6.3 128K 推荐启动配置
+### 6.3 显存保留与专家槽位（128K）
+
+`--expert-cache auto` 的专家槽位随启动时可用 VRAM 变化；降低 `--vram-reserve-mib` 可把更多显存留给专家缓存。短任务为 2–3 次中位数。
+
+| `--vram-reserve-mib` | 启动专家槽位 | 中文 / 代码 / 思考 / 工具（tok/s） | 峰值 VRAM |
+| ---: | ---: | ---: | ---: |
+| 700（默认） | 2,919 | 72.8 / 60.9 / 81.8 / 55.6（2 次） | 7,208 MiB |
+| 600 | 3,327 | 80.9 / 68.5 / 87.7 / 62.7（2 次） | 7,306 MiB |
+| **500（推荐）** | **3,453** | **94.5 / 70.9 / 104.1 / 62.2（3 次）** | 7,404 MiB |
+
+- 500 MiB 下 130,005 token 长文档实测预填充 **2,671.9 tok/s**、TTFT **48.66 s**、解码 **47.4 tok/s**；继续下调会压缩 Windows 显存余量，未采用。
+- 原始数据见 [`speed_basalt128_reserve_tuning.jsonl`](../bench/results/speed_basalt128_reserve_tuning.jsonl) 与 [`summary_basalt_tuning.json`](../bench/results/summary_basalt_tuning.json)。
+
+### 6.4 128K 推荐启动配置
 
 ```powershell
 cd <STACK_ROOT>\basalt-ada\basalt-v0.10.0-ada.2-windows-x64
@@ -142,7 +155,7 @@ cd <STACK_ROOT>\basalt-ada\basalt-v0.10.0-ada.2-windows-x64
   --alias qwen4-35b-a3b-pi-agent-v4-Standard-Q4K-Mixed `
   --mmap-experts --ple-io direct --kv nvfp4 --kv-resident 20480 `
   --max-context 131072 --drafter dflash2 --spec 4 --vision dynamic `
-  --ram-reserve-mib 2048 --vram-reserve-mib 700 --host 127.0.0.1 --port 8081
+  --ram-reserve-mib 2048 --vram-reserve-mib 500 --host 127.0.0.1 --port 8081
 ```
 
 > `--alias` 用于让 Bifrost 的 `qwen4` 路由直接复用该服务；直连 `/v1` 时可省略。

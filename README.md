@@ -175,7 +175,7 @@ $env:STRATA_ALLOWED_HOSTS = '<TAILNET_HOST>'  # 仅通过 Tailscale Serve 访问
 | Basalt `--kv-resident 32768` + `--kv nvfp4` | 74.5 / 62.7 / 86.5 / 60.1 | 2,566 | 49.9 s | 43.8 |
 | Basalt `--kv-resident 20480` + `--kv int8` | 76.7 / 64.7 / 83.5 / 59.6 | 2,494 | 51.3 s | 42.5 |
 
-短任务为 2–3 次中位数；128K 测试使用 128,041 token 提示词。128K 长上下文保留 `Basalt-Ada + --mmap-experts + --kv nvfp4 + --kv-resident 20480 + DFlash2 --spec 4`（预填充较 Strata 快约 64%，TTFT 少 31.4 s），日常短任务仍以 Strata 更快；32K 调优过程、完整数据和启动命令见 [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) 第 6 节，原始结果见 [`bench/results/summary_basalt_tuning.json`](bench/results/summary_basalt_tuning.json)。
+短任务为 2–3 次中位数；128K 测试使用 128,041 token 提示词。上表为 `--vram-reserve-mib 700` 的对比。当前推荐追加 `--vram-reserve-mib 500`：3,453 专家槽，短任务中位 **94.5 / 70.9 / 104.1 / 62.2 tok/s**，长文档 130,005 token 预填充 **2,672 tok/s**、TTFT **48.7 s**；日常短任务仍以 Strata 更快。32K 调优过程、完整数据和启动命令见 [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) 第 6 节，原始结果见 [`bench/results/summary_basalt_tuning.json`](bench/results/summary_basalt_tuning.json)。
 
 ---
 

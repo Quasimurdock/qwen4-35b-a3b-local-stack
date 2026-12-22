@@ -127,5 +127,48 @@
       "prefill_tps": 2493.8,
       "decode_tps": 42.45
     }
+  },
+  "reserve_tuning_128k": {
+    "basalt128_reserve700_fresh": {
+      "expert_slots_at_start": 2919,
+      "reps": 2,
+      "peak_vram_mib": 7208,
+      "median_tok_s": {
+        "zh_chat": 72.76,
+        "code": 60.92,
+        "thinking": 81.84,
+        "tool_parallel": 55.62
+      }
+    },
+    "basalt128_reserve600": {
+      "expert_slots_at_start": 3327,
+      "reps": 2,
+      "peak_vram_mib": 7306,
+      "median_tok_s": {
+        "zh_chat": 80.91,
+        "code": 68.52,
+        "thinking": 87.73,
+        "tool_parallel": 62.7
+      }
+    },
+    "basalt128_reserve500_final": {
+      "expert_slots_at_start": 3453,
+      "reps": 3,
+      "peak_vram_mib": 7404,
+      "median_tok_s": {
+        "zh_chat": 94.52,
+        "code": 70.94,
+        "thinking": 104.1,
+        "tool_parallel": 62.15
+      },
+      "long_130k": {
+        "prompt_tokens": 130005,
+        "tokens": 64,
+        "ttft_s": 48.656,
+        "total_s": 49.985,
+        "prefill_tps": 2671.9,
+        "decode_tps": 47.4
+      }
+    }
   }
 }
